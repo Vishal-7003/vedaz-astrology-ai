@@ -1,0 +1,67 @@
+
+============================================================
+VEDAZ ASTROLOGY AI - TRAINING SUMMARY
+============================================================
+
+MODEL DETAILS:
+- Base Model: Qwen2.5-3B-Instruct (4-bit quantized)
+- Fine-tuning Method: LoRA
+- Framework: Unsloth + PEFT + SFTTrainer
+- Trainable Parameters: 7,372,800 (0.24% of total)
+
+TRAINING DATA:
+- Total Conversations: 41
+- Training Samples: 36 (90%)
+- Validation Samples: 5 (10%)
+- Languages: Hindi, Hinglish, English
+
+TRAINING CONFIGURATION:
+- Epochs: 15 (10 initial + 5 improved)
+- Batch Size: 2
+- Gradient Accumulation: 4
+- Effective Batch Size: 8
+- Learning Rate: 2e-4 (initial), 1e-4 (improved)
+- Max Sequence Length: 4096
+- Precision: FP16
+- Optimizer: AdamW
+- Warmup Steps: 5
+
+TRAINING RESULTS - INITIAL TRAINING (50 steps):
+┌────────┬──────────────┐
+│ Step   │ Training Loss │
+├────────┼──────────────┤
+│ 10     │ 2.2366        │
+│ 20     │ 1.9579        │
+│ 30     │ 1.7741        │
+│ 40     │ 1.7466        │
+└────────┴──────────────┘
+
+TRAINING RESULTS - IMPROVED TRAINING (25 more steps):
+┌────────┬──────────────┐
+│ Step   │ Training Loss │
+├────────┼──────────────┤
+│ 10     │ 1.5608        │
+│ 20     │ 1.5100        │
+└────────┴──────────────┘
+
+OVERALL PERFORMANCE:
+- Initial Final Loss: 1.7466
+- Improved Final Loss: 1.5100
+- Total Improvement: 0.2366 (13.5% reduction)
+- Training Time (Initial): ~5 minutes
+- Training Time (Improved): ~2 minutes
+- Total Training Time: ~7 minutes
+
+OUTPUT FILES:
+- Model Format: LoRA adapters (adapter_model.bin, adapter_config.json)
+- Model Size: ~50-80MB
+- Location: vedaz-model-improved.zip
+
+============================================================
+FILES INCLUDED IN THIS EXPORT:
+1. training_summary.txt - This file
+2. training_logs_initial.json - Initial training logs (50 steps)
+3. training_logs_improved.json - Improved training logs (25 steps)
+4. training_config.json - Hyperparameters used
+5. loss_history.csv - Combined loss data in CSV format
+============================================================

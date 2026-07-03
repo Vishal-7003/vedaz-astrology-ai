@@ -1,0 +1,30 @@
+{
+  "model": "Qwen2.5-3B-Instruct (4-bit)",
+  "framework": "Unsloth + PEFT + SFTTrainer",
+  "trainable_params": 7372800,
+  "total_params": 3093311488,
+  "trainable_percentage": 0.24,
+  "epochs_initial": 10,
+  "epochs_improved": 5,
+  "total_epochs": 15,
+  "batch_size": 2,
+  "gradient_accumulation": 4,
+  "effective_batch_size": 8,
+  "learning_rate_initial": "2e-4",
+  "learning_rate_improved": "1e-4",
+  "max_seq_length": 4096,
+  "precision": "FP16",
+  "optimizer": "AdamW",
+  "warmup_steps": 5,
+  "total_samples": 36,
+  "validation_samples": 5,
+  "total_conversations": 41,
+  "lora_rank": 16,
+  "lora_alpha": 16,
+  "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj"
+  ]
+}
