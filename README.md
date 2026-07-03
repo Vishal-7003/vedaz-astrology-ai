@@ -1,0 +1,1 @@
+# vedaz-astrology-ai
